@@ -1,8 +1,7 @@
-package Models;
+package com.pluralsight.northwind_traders_springboot.models;
 
-import com.fasterxml.jackson.annotation.JsonTypeId;
 
-import javax.annotation.processing.Generated;
+import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
@@ -11,18 +10,21 @@ public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     @Column(name="ProductID")
     private Long productId;
 
+    @Column(name="ProductName")
     private String productName;
 
+    @Column(name="CategoryID")
     private Long categoryId;
 
+    @Column(name="UnitPrice")
     private BigDecimal price;
 
     public Product() {
     }
-
     public Product(Long productId, String productName, Long category, BigDecimal price) {
         this.productId = productId;
         this.productName = productName;
@@ -34,8 +36,8 @@ public class Product {
         return productId;
     }
 
-    public void setProductId(int productId) {
-        this.productId = (long) productId;
+    public void setProductId(Long productId) {
+        this.productId = productId;
     }
 
     public String getProductName() {
@@ -46,8 +48,8 @@ public class Product {
         this.productName = productName;
     }
 
-    public String getCategoryId() {
-        return categoryId.toString();
+    public Long getCategoryId() {
+        return categoryId;
     }
 
     public void setCategoryId(Long categoryId) {
